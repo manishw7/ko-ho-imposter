@@ -339,6 +339,11 @@ function TurnTimer({
   onNextRef.current = onNext
 
   useEffect(() => {
+    // A new turn invalidates any pending auto-advance from the previous one.
+    if (advanceTimer.current !== null) {
+      window.clearTimeout(advanceTimer.current)
+      advanceTimer.current = null
+    }
     setRemaining(seconds)
     // The countdown starts by itself for every player, no extra tap needed.
     setRunning(seconds > 0)
