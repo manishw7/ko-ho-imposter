@@ -4,7 +4,7 @@ Thanks for helping make family game night better! This is a small, friendly proj
 
 ## Setup
 
-Requirements: **Node.js 20.19+** (or 22.12+).
+Requirements: **Node.js 22.22+**, 24.15+ or 26+.
 
 ```bash
 npm install

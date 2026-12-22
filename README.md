@@ -145,7 +145,7 @@ ko-ho-imposter/
 
 ## Requirements
 
-- **Node.js 20.19+** (or 22.12+) - required by Vite 8
+- **Node.js 22.22+**, 24.15+ or 26+ (LTS versions recommended)
 - npm 10+
 - Verified on **macOS with Chromium**. The `start.sh`/`stop.sh` scripts target macOS and Linux; Linux, Windows, Firefox and Safari have not been verified yet.
 

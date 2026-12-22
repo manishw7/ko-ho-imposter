@@ -14,8 +14,8 @@ if ! command -v node >/dev/null 2>&1; then
   exit 1
 fi
 
-if ! node -e 'const [maj, min] = process.versions.node.split(".").map(Number); process.exit(maj < 20 || (maj === 20 && min < 19) ? 1 : 0)' 2>/dev/null; then
-  echo "Node.js 20.19+ is required (found $(node --version)). Install it from https://nodejs.org" >&2
+if ! node -e 'const [maj, min] = process.versions.node.split(".").map(Number); process.exit((maj === 22 && min >= 22) || (maj === 24 && min >= 15) || maj >= 26 ? 0 : 1)' 2>/dev/null; then
+  echo "Node.js 22.22+, 24.15+ or 26+ is required (found $(node --version)). Install it from https://nodejs.org" >&2
   exit 1
 fi
 

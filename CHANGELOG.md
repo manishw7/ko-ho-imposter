@@ -37,4 +37,5 @@ First public release of **Ko Ho? (को हो?)**.
 ### Notes
 
 - Released under the MIT License.
+- Development requires Node.js 22.22+, 24.15+ or 26+ (jsdom 31 no longer supports Node 20).
 - Verified on macOS with Chromium; Windows, Linux, Firefox and Safari are not yet verified.
