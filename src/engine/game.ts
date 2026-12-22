@@ -797,7 +797,10 @@ export function eliminatePlayer(state: GameState, playerId: string): GameState {
   if (state.phase !== 'VOTE_RESULTS' || state.config.gameMode !== 'elimination') return state
   const player = playerById(state, playerId)
   if (!player || player.eliminated) return state
-  if (state.voteResult?.tie) return state
+  const result = state.voteResult
+  // Only the single top-voted player may be eliminated; ties must be resolved first.
+  if (!result || result.tie || result.topVoted.length !== 1 || result.topVoted[0] !== playerId)
+    return state
 
   const players = state.players.map((p) =>
     p.id === playerId ? { ...p, eliminated: true } : p,

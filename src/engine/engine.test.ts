@@ -727,6 +727,19 @@ describe('elimination and win conditions', () => {
     expect(evaluateWinCondition(game)).toBe('imposters')
   })
 
+  it('only eliminates the player the group actually voted for', () => {
+    let game = createGame(settings({ finalGuess: false }), BUILT_IN_CATEGORIES, {}, seed(5))
+    game = revealEveryone(game)
+    game = startDiscussion(game)
+    game = proceedToVoting(game)
+    const [top, other] = game.turnOrder
+    game = forceVote(game, top)
+    expect(eliminatePlayer(game, other)).toBe(game)
+    const after = eliminatePlayer(game, top)
+    expect(after).not.toBe(game)
+    expect(after.players.find((p) => p.id === top)?.eliminated).toBe(true)
+  })
+
   it('blocks invalid phase transitions', () => {
     const game = createGame(settings(), BUILT_IN_CATEGORIES, {}, seed(1))
     expect(proceedToVoting(game)).toBe(game)
