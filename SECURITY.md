@@ -20,7 +20,7 @@ Reports are handled on a best-effort basis. Once fixed, a security advisory and 
 
 ## The security model
 
-Imposter! is a fully local, static browser game:
+Ko Ho? is a fully local, static browser game:
 
 - **No backend, database, API, account or telemetry.**
 - No network requests are made during gameplay.

@@ -1,6 +1,6 @@
 # Code of Conduct
 
-Imposter! is a family game, and this project should feel welcoming to everyone.
+Ko Ho? is a family game, and this project should feel welcoming to everyone.
 
 ## Our standard
 

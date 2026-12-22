@@ -1,4 +1,4 @@
-# Contributing to Imposter!
+# Contributing to Ko Ho?
 
 Thanks for helping make family game night better! This is a small, friendly project - bug reports, word lists, translations and focused pull requests are all welcome.
 

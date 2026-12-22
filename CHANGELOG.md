@@ -8,7 +8,7 @@ and this project aims to follow [Semantic Versioning](https://semver.org/).
 
 ## [1.0.0] - 2026-12-22
 
-First public-ready release.
+First public release of **Ko Ho? (को हो?)**.
 
 ### Added
 
@@ -36,4 +36,5 @@ First public-ready release.
 
 ### Notes
 
-- No license has been chosen yet.
+- Released under the MIT License.
+- Verified on macOS with Chromium; Windows, Linux, Firefox and Safari are not yet verified.
