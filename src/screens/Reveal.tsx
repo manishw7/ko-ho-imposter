@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { GameState } from '../engine/types'
 import { playerById, revealPlayer } from '../engine/game'
 import { playSfx, haptic } from '../audio/sfx'
@@ -87,23 +87,35 @@ export function Reveal({
   const lang = useLanguage()
   const c = COPY[lang]
   const [confirmRestart, setConfirmRestart] = useState(false)
+  const revealSound = useRef<number | null>(null)
   const player = revealPlayer(game)
   const done = game.revealIndex >= game.revealOrder.length
   const nextPlayer = done
     ? null
     : (playerById(game, game.revealOrder[game.revealIndex + 1] ?? '') ?? null)
 
+  useEffect(
+    () => () => {
+      if (revealSound.current !== null) window.clearTimeout(revealSound.current)
+    },
+    [],
+  )
+
   function handleFlip() {
     if (!player || game.revealFlipped) return
     haptic(12)
     playSfx('flip')
     onFlip()
-    window.setTimeout(() => {
+    revealSound.current = window.setTimeout(() => {
       playSfx(player.role === 'imposter' ? 'imposter' : 'reveal')
     }, 260)
   }
 
   function handleHide() {
+    if (revealSound.current !== null) {
+      window.clearTimeout(revealSound.current)
+      revealSound.current = null
+    }
     haptic(8)
     playSfx('tap')
     onHide()
