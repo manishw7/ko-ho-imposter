@@ -1,95 +1,85 @@
 # Imposter! 🕵️
 
-A premium, family-friendly **pass-the-device imposter word game** with a full **English / नेपाली** interface. Everyone gets the same secret word - except the imposters. Give clues, sniff out the fakes, and don't let them steal the word.
+A premium, family-friendly **pass-the-device imposter word game** with a full **English / नेपाली** interface.
 
-Built as a mobile-first React + TypeScript app. No account, no server, no internet needed after loading. One phone or tablet is enough for 3–20 players.
+Everyone gets the same secret word - except the imposters. Give clues, sniff out the fakes, and don't let them steal the word. One phone or tablet is enough for **3–20 players**.
 
----
-
-## Quick start
-
-Requirements: **Node.js 20.19+** (22.12+ recommended) and npm.
-
-```bash
-# from this folder
-./start.sh        # installs deps if needed, starts the app on http://127.0.0.1:5173
-./stop.sh         # stops it again
-```
-
-Or use npm directly:
-
-```bash
-npm install
-npm run dev       # http://127.0.0.1:5173
-```
-
-Other commands:
-
-```bash
-npm test          # run the engine test suite
-npm run typecheck # TypeScript, no emit
-npm run build     # typecheck + production build into dist/
-npm run preview   # serve the production build
-```
-
-`start.sh` accepts `PORT=8080 ./start.sh` to change the port. `stop.sh` only kills the process recorded in `.dev.pid` and only if it looks like the Vite dev server - it never touches unrelated processes.
+No account, no server, no internet needed once loaded.
 
 ---
 
-## How to play
+## Overview
 
-1. **Gather 3–20 players** around one device and add their names.
-2. **Choose the word world** - specific categories, a random category, or a random group. Set difficulty and imposter count.
-3. **Pass the device.** Each player taps their card, reads their role privately, then hides it and passes on. Crew see the secret word. Imposters see a hint (or nothing).
-4. **Give clues** around the circle - one short clue about the secret word, without saying it.
-5. **Vote** openly or by secret ballot. The most-voted player is eliminated and their role is revealed.
-6. **Keep going** until the crew removes every imposter, or the imposters reach parity, survive the vote, or steal the word with a final guess.
+Imposter! is a social deduction party game built for a single shared device. The device is passed around for private role cards, then placed in the middle for the clue and voting phases. It is designed for mixed-age family groups: simple words by default, configurable hints, and a Nepali translation covering the entire interface and word library.
 
-### Win conditions
-
-- **Crew wins** when every imposter has been eliminated.
-- **Imposters win** when the number of living imposters is at least the number of living crew, or when a caught imposter guesses the secret word correctly.
-- **One-round mode** skips elimination: after one clue round and one vote, all roles are revealed and the crew wins if the vote identified an imposter (or every imposter, when multi-pick voting is on).
-
-### Nice defaults
-
-- 5 players, 1 imposter, category hint, easy words, open voting, elimination mode, final guess on, 1 clue per player.
-- Everything is adjustable in the four setup steps: **Players → Categories → Rules → Review**.
-
----
+The whole game runs in the browser and saves settings, custom categories, scores and word history locally.
 
 ## Features
 
-**Game setup**
-- 3–20 named players, add/remove/rename, shuffle order, duplicate-name validation.
-- 1–N imposters or a random count, always capped so the crew starts with a majority. Balanced count recommended automatically.
-- 35 built-in categories across 7 groups + unlimited custom categories.
-- Category modes: from selected categories, fully random, or random group. Select all / clear / random picks / surprise me.
+**Gameplay**
+- 3–20 players on one device; one to many imposters (balanced limits enforced).
+- 35 built-in word categories across 7 groups, plus unlimited custom categories.
+- Category modes: from selected categories, fully random, or random group.
 - Easy / Normal / Mixed word difficulty.
-- Hint modes: none, category, vague (first letter + length), or random. Optional harmless group hint during discussion.
-- Starting player: random, host picks, first in list, rotate each round, or random non-imposter. Normal / reverse / shuffled play order.
-- 1, 2 or unlimited clue rounds, optional per-turn countdown timer that starts automatically for every player and can auto-advance the turn (with pause/reset/skip controls).
-- Open or secret voting; one pick, one pick per imposter, or any number; optional self-voting.
-- Elimination or single-round mode; optional final guess; optional persistent scoring.
-- **Randomize All** preview, then start with that exact configuration.
+- Hint modes: none, category, vague (first letter + length), or random.
+- Optional harmless group hint during discussion.
+- Configurable starting player, play order, clue rounds and discussion timer.
+- Per-turn countdown that starts automatically and can auto-advance to the next player.
+- Open voting (host tally) or private secret ballots.
+- Elimination mode with final-guess drama, or a fast one-round mode.
+- Persistent scoreboard with configurable point values.
 
-**During the game**
-- 3D flip cards, one player at a time, in a shuffled handout order that is independent from the clue-giving order, with role content removed from the DOM the moment it is hidden.
-- Restart the role handout before the discussion begins.
-- Turn order strip, current player, previous/next, clue-round tracking, timer with start/pause/reset/skip.
-- Open vote tally or private ballots with no running totals; explicit tie handling (revote, host decision, or a visibly requested random draw).
-- Imposter final guess with normalized, case-insensitive comparison.
-- Round results, final results with all roles, secret word, voting history, and replay actions.
-- Persistent scoreboard (points, games, wins, imposter stints, imposter wins), configurable point values, reset controls.
+**Pass-the-device privacy**
+- One role card at a time, with a 3D flip.
+- Card content is unmounted the moment it is hidden.
+- Independent, shuffled handout order so the reveal order never hints at the clue order.
+- No role list, no secret word on shared screens, no running vote totals.
+- A confirmation before abandoning an active game and a warning before refreshing.
 
 **Polish**
-- English / नेपाली language toggle on every screen (and in Settings). Every screen, category name and built-in word has a Nepali label; the final guess accepts either language.
-- Custom design system with dark and light themes, gradients, glass cards, animations and confetti (reduced-motion friendly).
-- Generated sound effects and optional ambient music (WebAudio, no asset downloads), haptics where supported.
-- Fullscreen mode, tutorial, quick-rules modal, toasts, accessible labels and focus styles.
-- Settings, word history (avoids repeats), recent-category avoidance, custom category import/export, and local persistence.
+- English / नेपाली toggle on every screen; the final guess accepts either language.
+- Dark and light themes, responsive mobile-first layout.
+- Synthesized sound effects, optional ambient music, haptics where supported.
+- Generated 3D card animations, confetti and reduced-motion support.
+- Fullscreen mode, tutorial and accessibility-minded markup.
 
----
+## Screenshots
+
+| Home (dark) | Game setup | Private role card |
+| --- | --- | --- |
+| ![Home screen](docs/screenshots/home-dark.jpg) | ![Setup](docs/screenshots/setup-categories.jpg) | ![Role reveal](docs/screenshots/reveal-card.jpg) |
+
+| Clues & discussion | Final results | Home in Nepali |
+| --- | --- | --- |
+| ![Discussion](docs/screenshots/discussion.jpg) | ![Results](docs/screenshots/game-over.jpg) | ![Nepali home](docs/screenshots/home-nepali.jpg) |
+
+## Tech stack
+
+- [React 19](https://react.dev/) + TypeScript
+- [Vite 8](https://vite.dev/) for development and production builds
+- [Vitest](https://vitest.dev/) + Testing Library + jsdom for tests
+- Plain CSS design system (no UI framework)
+- Browser localStorage for persistence
+- WebAudio for synthesized sound (no audio assets)
+
+No backend, database, API keys or external services are required.
+
+## Architecture
+
+```
+UI (React screens)
+   │
+   ├── engine/      pure game state machine (no React, DOM or storage)
+   ├── data/        word library + Nepali labels
+   ├── i18n/        language context, display helpers, validation messages
+   ├── storage/     versioned localStorage persistence
+   ├── audio/       synthesized SFX, music and haptics
+   └── lib/         defaults and small utilities
+```
+
+- The **engine** is the source of truth for rules: phases, roles, turns, voting, ties, elimination, final guesses, win conditions and scores. Every transition is a guarded pure function with injectable randomness, which makes it deterministic and testable.
+- The **UI** renders the current phase and dispatches engine actions. It never reimplements game rules.
+- Secret roles live only in in-memory `GameState`. Nothing secret is written to storage or logged.
 
 ## Project structure
 
@@ -99,38 +89,95 @@ imposter-game/
 ├── package.json
 ├── tsconfig.json
 ├── vite.config.ts
-├── start.sh / stop.sh
+├── start.sh / stop.sh          # background dev server helpers
 ├── public/robots.txt
+├── docs/                       # screenshots (when available)
 └── src/
-    ├── main.tsx              # React entry
-    ├── App.tsx               # navigation, persistence wiring, game orchestration
-    ├── styles.css            # design system + all screens
+    ├── main.tsx                # React entry
+    ├── App.tsx                 # navigation, persistence wiring, game orchestration
+    ├── styles.css              # design system and screens
     ├── data/
-    │   ├── categories.ts     # 35 categories / ~900 words
-    │   └── nepali.ts         # Nepali category/group/word labels
-    ├── i18n/                 # language context, display + validation helpers
-    ├── engine/               # pure, UI-free game logic
-    │   ├── types.ts          # domain model: phases, settings, state, scores
-    │   ├── rng.ts            # seeded RNG, shuffle, pick, rotate
-    │   ├── library.ts        # category grouping, difficulty pools
-    │   ├── game.ts           # createGame, roles, phases, voting, wins, scoring…
-    │   └── engine.test.ts    # 67 Vitest tests
-    ├── audio/sfx.ts          # synthesized SFX, ambient music, haptics
-    ├── storage/persistence.ts# versioned localStorage helpers + hook
-    ├── lib/                  # defaults and small utilities
-    ├── components/ui.tsx     # shared UI primitives
-    └── screens/              # Home, Setup, Reveal, Discussion, Voting,
-                              # FinalGuess, Results, Scoreboard,
-                              # CustomCategories, Settings, Tutorial
+    │   ├── categories.ts       # 35 categories / ~900 words
+    │   └── nepali.ts           # Nepali category, group and word labels
+    ├── engine/                 # pure, UI-free game logic
+    │   ├── types.ts            # domain model
+    │   ├── rng.ts              # seeded RNG, shuffle, pick, rotate
+    │   ├── library.ts          # grouping and difficulty pools
+    │   ├── game.ts             # rules, phases, voting, scoring
+    │   └── engine.test.ts
+    ├── i18n/                   # language context, display, validation, tests
+    ├── storage/persistence.ts  # versioned localStorage helpers
+    ├── audio/sfx.ts            # SFX, music, haptics
+    ├── lib/                    # defaults and utilities
+    ├── components/ui.tsx       # shared primitives
+    └── screens/                # Home, Setup, Reveal, Discussion, Voting,
+                                # FinalGuess, Results, Scoreboard,
+                                # CustomCategories, Settings, Tutorial
 ```
 
-### Architecture notes
+## Requirements
 
-- `src/engine` has no React, DOM or storage dependencies. It is a pure state machine with explicit phases: `SETUP → ROLE_DISTRIBUTION → DISCUSSION → VOTING → VOTE_RESULTS → FINAL_GUESS → ROUND_RESULTS → GAME_OVER` (not every game visits every phase).
-- Every transition is a guarded function that returns the same state when an action is not valid in the current phase.
-- Randomness flows through an injectable `Rng`, so role assignment, category choice, starting player and tie-breaks are deterministic and testable.
-- Secret roles live only in the in-memory `GameState`. Presentation components render the current player's card only, and only while flipped. Nothing secret is written to localStorage or logged.
-- Settings, custom categories, scores, preferences and word history are stored under versioned `imposter.v1.*` localStorage keys.
+- **Node.js 20.19+** (or 22.12+) - required by Vite 8
+- npm 10+
+
+## Installation
+
+```bash
+npm install
+```
+
+## Running the project
+
+```bash
+npm run dev        # development server on http://127.0.0.1:5173
+npm run build      # typecheck + production build into dist/
+npm run preview    # serve the production build
+```
+
+Or use the convenience scripts:
+
+```bash
+./start.sh         # install deps if needed, start in the background, print the URL
+./stop.sh          # stop only the server recorded in .dev.pid
+PORT=8080 ./start.sh
+```
+
+`start.sh` and `stop.sh` work on macOS and Linux and never kill unrelated processes.
+
+## How to use the game
+
+1. **Players** - add 3–20 names, rename or shuffle them.
+2. **Categories** - select categories, use a random mode, set difficulty.
+3. **Rules** - imposters, hints, starting player, play order, clues, timer, voting and game mode.
+4. **Review** - optionally **Randomize All**, then start.
+5. Each player privately flips their card in the shuffled handout order.
+6. Give one clue per turn. The timer (if enabled) runs itself.
+7. Vote. Ties are resolved by revote, host decision or an explicit random draw.
+8. The crew wins by removing every imposter. Imposters win at parity or with a correct final guess.
+9. Results show the word, roles and history; play again with one tap.
+
+## Testing
+
+```bash
+npm test           # Vitest suite
+npm run typecheck  # TypeScript
+npm run build      # production build
+```
+
+Coverage includes:
+- word-library integrity and Nepali label completeness
+- settings validation and imposter limits
+- fair, exactly-once role assignment and random selection
+- starting-player modes, rotation and turn order
+- reveal privacy helpers, clue rounds and undo
+- open/secret voting, pick limits, self-vote rules, ties and every tie path
+- elimination, parity, multiple imposters, final guesses, one-round outcomes
+- scoring, replay and invalid phase transitions
+- component tests: the word only exists in the DOM while a card is flipped, imposter cards never contain it, and language switching updates the UI live
+
+Manual end-to-end checks were performed in a real browser for full games, secret ballots, one-round mode, custom categories, both languages, the auto timer and a 390 px mobile layout.
+
+## Customization
 
 ### Add words or categories
 
@@ -140,52 +187,57 @@ Edit `src/data/categories.ts`:
 cat('my-category', 'My Category', 'Everyday Life', '🧺', [
   'Basket',
   'Spoon',
-  N('Tiffin Carrier'), // N marks a slightly harder word for difficulty pools
+  N('Tiffin Carrier'), // N marks a less common word for difficulty pools
 ]),
 ```
 
-Words are listed roughly from most to least familiar; the difficulty pools use that order plus the `N()` tags. Data tests enforce at least 25 unique words per category.
+Nepali labels live in `src/data/nepali.ts` (`CATEGORY_NE`, `WORDS_NE`). A test fails if a built-in word is missing one; anything untranslated falls back to English.
 
-Nepali labels live in `src/data/nepali.ts`: `CATEGORY_NE` for category/group names and `WORDS_NE` for word labels (keyed by category id and English word). A completeness test fails if any built-in word is missing a Nepali label; anything untranslated simply falls back to English at runtime.
+Families can also create categories directly in the app under **Custom Categories** - add, rename, edit, import comma/newline lists, and export as JSON.
 
----
+## Privacy & security
 
-## Testing
+- Role cards exist only in memory during a game.
+- No analytics, accounts, network calls or third-party services.
+- Stored locally: settings, custom categories, scores, preferences and recent word history - never secret roles or the secret word.
+- A shared browser cannot protect against someone opening developer tools; the goal is preventing accidental peeking during normal family play.
 
-Automated: `npm test` runs **67 engine tests** covering:
+See [SECURITY.md](SECURITY.md) for reporting security issues.
 
-- word library integrity (≥25 categories, ≥25 unique words each, difficulty pools, group coverage)
-- settings validation (min/max players, duplicate/empty names, imposter bounds, empty category pools, manual starter)
-- imposter count limits, random counts, configuration previews
-- fair randomized role assignment (every player can be an imposter across seeds), exact imposter counts for 3–20 players
-- category selection modes, custom/large libraries, recent-category avoidance
-- word selection, history avoidance, difficulty filtering, no word leakage in hints or public hints
-- starting-player modes, rotation between rounds, play order, skipping eliminated players
-- reveal privacy mechanics, clue-round advancement and undo
-- open and secret voting, pick limits, self-vote prevention, tie detection and every tie-resolution path
-- crew/imp rush elimination outcomes, multiple imposters, final guess correct/incorrect, parity win
-- one-round mode outcomes and tie requirements
-- score calculations and replay with a fresh word and roles
-- guess normalization and invalid phase transitions
+## Troubleshooting
 
-Manual browser verification was done for the full flows: setup, role handout (word absent from DOM before flip and after hide), discussion, open vote, imposter final guess, round/final results, play again with a new word, secret ballots with no running totals, one-round results, scoreboard reset, custom category add/edit/import/delete, a game using a custom category, light theme, and a 390 px mobile layout.
+| Problem | Fix |
+| --- | --- |
+| `Node.js 20.19+ is required` | Upgrade Node (Vite 8 needs 20.19+ or 22.12+). |
+| Port 5173 is in use | Stop the other process or run `PORT=8080 ./start.sh`. |
+| `./start.sh` says it is already running | Check `.dev.pid` / run `./stop.sh`; stale PID files are ignored safely. |
+| Nothing is saved between visits | Browser storage may be disabled (private mode). The game still works in memory. |
+| No sound | Tap once in the page first (browser audio policy), and check the sound toggle. |
+| Roles vanished after refresh | By design - in-progress games are never persisted, because secret roles must not be stored. |
 
----
+## Known limitations
 
-## Privacy on a shared device
-
-The game protects against accidental peeking: one card at a time, content unmounted on hide, a pass screen before each private step, no role list during distribution, and no secret word in the discussion UI or DOM. The final results deliberately reveal everything.
-
-As with any browser game, someone with access to developer tools could inspect in-memory state. That is out of scope for family play - see the unit tests for the guarantees the engine does provide.
-
----
-
-## Known limitations & future ideas
-
-- **One shared device.** Online multiplayer is not implemented, but the engine is decoupled from the UI so a network layer could be added around it.
-- **No mid-game resume.** A refresh during a game loses it by design - secret roles are never persisted. The app warns before leaving.
-- Open voting is a group tally controlled by the host, not individually recorded ballots (secret voting covers that).
-- The interface is English or Nepali (full UI, category names and word labels). Nepali labels are a first pass and easy to refine in `src/data/nepali.ts`.
-- Custom category import reads word lists, not full category JSON files; export is provided for backup/sharing.
+- Single shared device only; no online multiplayer (the engine is UI-agnostic so a network layer could be added).
+- No resume after refresh mid-game, by design.
+- Open voting is a host-controlled tally, not individually recorded ballots (secret voting covers that).
+- Custom category import reads word lists, not full exported JSON files.
+- The interface is English or Nepali; word labels for custom content are shown as typed.
+- Nepali translations are a first pass and easy to refine in `src/data/nepali.ts` and the per-screen copy.
 - Background music is a simple generated ambient loop.
-- Built-in words are family-friendly and curated, but a family should still skim custom categories they create.
+- As with any browser game, developer tools can inspect in-memory state.
+
+## Roadmap
+
+- More localized word packs and languages.
+- Optional online multiplayer using the existing engine.
+- More voting and discussion variants.
+- Import of full category JSON exports.
+- Accessibility and performance audits in CI.
+
+## Contributing
+
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, test and style guidelines, and the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## License
+
+A license has not been selected yet. It will be added before the first public release.
