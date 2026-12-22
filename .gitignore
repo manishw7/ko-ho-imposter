@@ -1,0 +1,7 @@
+node_modules
+dist
+.run
+.dev.pid
+.DS_Store
+*.local
+coverage
