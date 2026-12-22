@@ -140,8 +140,8 @@ export default function App() {
     document.documentElement.lang = prefs.language === 'ne' ? 'ne' : 'en'
     document.title =
       prefs.language === 'ne'
-        ? 'इम्पोस्टर! · पारिवारिक पार्टी खेल'
-        : 'Imposter! · Family Party Game'
+        ? 'को हो? · इम्पोस्टर पार्टी खेल'
+        : 'Ko Ho? · Imposter Party Game'
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute('content', prefs.theme === 'dark' ? '#0b0a14' : '#f7f5ff')

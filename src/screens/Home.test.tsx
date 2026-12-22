@@ -34,16 +34,16 @@ function Harness() {
 describe('language switching', () => {
   it('switches the whole home screen live and back', () => {
     render(<Harness />)
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Imposter')
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Ko Ho')
     expect(screen.getByRole('button', { name: /Start a Game/ })).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: 'नेपाली' }))
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('इम्पोस्टर')
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('को हो')
     expect(screen.getByRole('button', { name: /खेल सुरु गर्नुहोस्/ })).toBeTruthy()
     expect(screen.getByText('कसरी खेल्ने')).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: 'EN' }))
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Imposter')
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Ko Ho')
     expect(screen.getByText('How to Play')).toBeTruthy()
   })
 })

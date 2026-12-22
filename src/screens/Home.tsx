@@ -3,9 +3,9 @@ import { LanguageToggle } from '../components/ui'
 
 const en = {
   badge: '🎉 Family party game',
-  title: 'Imposter',
-  tagline1: 'One secret word. A few sneaky imposters.',
-  tagline2: 'Can the crew sniff them out?',
+  title: 'Ko Ho',
+  tagline1: 'Everyone knows the word... except one!',
+  tagline2: 'सबैलाई थाहा छ, एक जनालाई छैन!',
   start: 'Start a Game',
   quick: '⚡ Quick Play',
   categories: 'categories',
@@ -31,9 +31,9 @@ type Copy = typeof en
 
 const ne: Copy = {
   badge: '🎉 पारिवारिक पार्टी खेल',
-  title: 'इम्पोस्टर',
-  tagline1: 'एउटा गोप्य शब्द। केही चतुर इम्पोस्टर।',
-  tagline2: 'के समूहले उनीहरूलाई पहिचान गर्न सक्छ?',
+  title: 'को हो',
+  tagline1: 'सबैलाई थाहा छ, एक जनालाई छैन!',
+  tagline2: 'एउटा गोप्य शब्द। केही चतुर इम्पोस्टर।',
   start: 'खेल सुरु गर्नुहोस्',
   quick: '⚡ छिटो खेल्नुहोस्',
   categories: 'वर्गहरू',
@@ -114,7 +114,7 @@ export function Home({
         <div className="hero-badge">{c.badge}</div>
         <h1 className="hero-title">
           {c.title}
-          <span className="hero-bang">!</span>
+          <span className="hero-bang">?</span>
         </h1>
         <p className="hero-tagline">
           {c.tagline1}

@@ -1,8 +1,8 @@
 {
-  "name": "imposter-party",
+  "name": "ko-ho-imposter",
   "private": true,
   "version": "1.0.0",
-  "description": "A premium pass-the-device family imposter word game.",
+  "description": "A bilingual English–Nepali pass-the-device imposter party game for friends and family.",
   "type": "module",
   "scripts": {
     "dev": "vite",

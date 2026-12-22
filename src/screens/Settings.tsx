@@ -39,7 +39,7 @@ const en = {
   resetAll: 'Reset everything',
   resetAllDesc: 'Settings, scores, custom categories and history.',
   resetAllBtn: 'Reset all',
-  about: '🕵️ About Imposter!',
+  about: '🕵️ About Ko Ho?',
   aboutText:
     'A premium party game for one shared device. Everything runs locally - no account, no server, no internet needed once loaded.',
   privacyText:
@@ -94,7 +94,7 @@ const ne: Copy = {
   resetAll: 'सबै रिसेट',
   resetAllDesc: 'सेटिङ, अङ्क, कस्टम वर्ग र इतिहास।',
   resetAllBtn: 'सबै रिसेट',
-  about: '🕵️ इम्पोस्टरबारे',
+  about: '🕵️ को हो? बारे',
   aboutText:
     'एउटै साझा उपकरणका लागि बनेको रमाइलो पार्टी खेल। सबै कुरा यहीँ चल्छ - खाता, सर्भर वा इन्टरनेट चाहिँदैन।',
   privacyText:

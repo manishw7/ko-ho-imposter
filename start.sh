@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start the Imposter! dev server in the background.
+# Start the Ko Ho? dev server in the background.
 # Works on macOS and Linux. Honors PORT (default 5173).
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -30,7 +30,7 @@ if [ -f "$PID_FILE" ]; then
     OLD_CMD="$(ps -p "$OLD_PID" -o command= 2>/dev/null || true)"
     case "$OLD_CMD" in
       *node*vite*)
-        echo "Imposter! is already running (pid $OLD_PID). Open http://127.0.0.1:$PORT"
+        echo "Ko Ho? is already running (pid $OLD_PID). Open http://127.0.0.1:$PORT"
         exit 0
         ;;
       *)
@@ -54,7 +54,7 @@ for _ in $(seq 1 80); do
     exit 1
   fi
   if curl -fsS "http://127.0.0.1:$PORT" >/dev/null 2>&1; then
-    echo "Imposter! is running at http://127.0.0.1:$PORT (pid $PID)"
+    echo "Ko Ho? is running at http://127.0.0.1:$PORT (pid $PID)"
     echo "Logs: $LOG_FILE  ·  Stop with ./stop.sh"
     exit 0
   fi

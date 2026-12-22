@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Stop the Imposter! dev server started by ./start.sh.
+# Stop the Ko Ho? dev server started by ./start.sh.
 # Only kills the process recorded in .dev.pid, and only if it looks like vite.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 PID_FILE=".dev.pid"
 
 if [ ! -f "$PID_FILE" ]; then
-  echo "Imposter! is not running (no $PID_FILE)."
+  echo "Ko Ho? is not running (no $PID_FILE)."
   exit 0
 fi
 
@@ -37,7 +37,7 @@ case "$CMD" in
       exit 1
     fi
     rm -f "$PID_FILE"
-    echo "Imposter! stopped."
+    echo "Ko Ho? stopped."
     ;;
   *)
     echo "Refusing to kill pid $PID - it doesn't look like the Imposter dev server." >&2
