@@ -11,10 +11,6 @@ export function createRng(seed: number): Rng {
   }
 }
 
-export function randomSeed(): number {
-  return Math.floor(Math.random() * 0xffffffff)
-}
-
 export function pick<T>(items: readonly T[], rng: Rng): T {
   if (items.length === 0) throw new Error('Cannot pick from an empty list')
   return items[Math.floor(rng() * items.length)]

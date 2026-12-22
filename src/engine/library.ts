@@ -40,11 +40,6 @@ export function difficultyPools(category: Category): Record<Difficulty, WordEntr
   }
 }
 
-export function wordPoolForDifficulty(category: Category, difficulty: Difficulty): WordEntry[] {
-  const pool = difficultyPools(category)[difficulty]
-  return pool.length > 0 ? pool : category.words
-}
-
 /** Normalised key used for duplicate checks, history, and name matching. */
 export function wordKey(word: string): string {
   return word.trim().toLowerCase()

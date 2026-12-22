@@ -277,9 +277,3 @@ export const BUILT_IN_CATEGORIES: Category[] = [
 export const CATEGORY_GROUPS: string[] = Array.from(
   new Set(BUILT_IN_CATEGORIES.map((c) => c.group)),
 )
-
-/** Flat helper: all words in the library, used for stats and tests. */
-export const TOTAL_BUILT_IN_WORDS = BUILT_IN_CATEGORIES.reduce(
-  (sum, c) => sum + c.words.length,
-  0,
-)

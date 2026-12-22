@@ -48,12 +48,3 @@ export function downloadFile(filename: string, content: string, type = 'applicat
   a.remove()
   URL.revokeObjectURL(url)
 }
-
-export async function copyText(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text)
-    return true
-  } catch {
-    return false
-  }
-}

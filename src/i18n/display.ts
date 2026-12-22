@@ -6,13 +6,6 @@ export function categoryName(category: Pick<Category, 'name' | 'nameNe'>, lang: 
   return lang === 'ne' ? (category.nameNe ?? category.name) : category.name
 }
 
-export function categoryGroup(
-  category: Pick<Category, 'group' | 'groupNe'>,
-  lang: Language,
-): string {
-  return lang === 'ne' ? (category.groupNe ?? GROUP_NE[category.group] ?? category.group) : category.group
-}
-
 export function groupLabel(group: string, lang: Language): string {
   return lang === 'ne' ? (GROUP_NE[group] ?? group) : group
 }

@@ -1,7 +1,6 @@
 import type {
   Ballot,
   Category,
-  ClueRounds,
   Difficulty,
   GameContext,
   GameSettings,
@@ -13,7 +12,6 @@ import type {
   PlayerSetup,
   ResolvedConfig,
   ResolvedHintMode,
-  Role,
   Rng,
   Scoreboard,
   ScoringRules,
@@ -457,10 +455,6 @@ export function playerById(state: GameState, id: string): Player | undefined {
   return state.players.find((p) => p.id === id)
 }
 
-export function activePlayers(state: GameState): Player[] {
-  return state.players.filter((p) => !p.eliminated)
-}
-
 export function activeVoterIds(state: GameState): string[] {
   return state.turnOrder.filter((id) => !playerById(state, id)?.eliminated)
 }
@@ -485,10 +479,6 @@ export function getNextPlayer(state: GameState): string | null {
     if (player && !player.eliminated && candidate !== current) return candidate
   }
   return active[0].id
-}
-
-export function publicHintFor(category: Category): string {
-  return `The secret word comes from “${category.name}”. Keep clues short, honest and a little sneaky.`
 }
 
 export function normalizeGuess(input: string): string {
@@ -1015,10 +1005,6 @@ export function calculateScores(
 
 // ─── Small UI-facing helpers ────────────────────────────────────────────────
 
-export function teamOf(player: Player): Team {
-  return player.role === 'imposter' ? 'imposters' : 'crew'
-}
-
 export function phaseLabel(phase: GameState['phase']): string {
   switch (phase) {
     case 'ROLE_DISTRIBUTION':
@@ -1038,14 +1024,6 @@ export function phaseLabel(phase: GameState['phase']): string {
     default:
       return 'Setup'
   }
-}
-
-export function roleLabel(role: Role): string {
-  return role === 'imposter' ? 'Imposter' : 'Crew'
-}
-
-export function clueProgress(state: GameState): { round: number; total: ClueRounds } {
-  return { round: state.clueRound, total: state.config.clueRounds }
 }
 
 /** Convenience for the setup screen: a summary of the imposter rules. */

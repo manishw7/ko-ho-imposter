@@ -24,7 +24,6 @@ import {
   normalizeGuess,
   previousTurn,
   proceedToVoting,
-  publicHintFor,
   randomImposterCount,
   recommendedImpostersFor,
   resolveTie,
@@ -348,13 +347,6 @@ describe('word selection', () => {
           expect(hint.extraHint).toContain(game.secretWord.charAt(0).toUpperCase())
         }
       }
-    }
-  })
-
-  it('does not leak the word in the public hint', () => {
-    for (const category of BUILT_IN_CATEGORIES) {
-      const hint = publicHintFor(category).toLowerCase()
-      for (const w of category.words) expect(hint).not.toContain(w.word.toLowerCase())
     }
   })
 
