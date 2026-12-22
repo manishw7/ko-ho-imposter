@@ -1,8 +1,12 @@
-# Imposter! 🕵️
+# Ko Ho? (को हो?)
 
-A premium, family-friendly **pass-the-device imposter word game** with a full **English / नेपाली** interface.
+> **सबैलाई थाहा छ, एक जनालाई छैन!**
+>
+> _Everyone knows the word... except one!_
 
-Everyone gets the same secret word - except the imposters. Give clues, sniff out the fakes, and don't let them steal the word. One phone or tablet is enough for **3–20 players**.
+A bilingual **English–Nepali**, pass-the-device imposter party game for friends and family. One phone or tablet is enough for **3–20 players**.
+
+[![CI](https://github.com/manishw7/ko-ho-imposter/actions/workflows/ci.yml/badge.svg)](https://github.com/manishw7/ko-ho-imposter/actions/workflows/ci.yml)
 
 No account, no server, no internet needed once loaded.
 
@@ -10,14 +14,22 @@ No account, no server, no internet needed once loaded.
 
 ## Overview
 
-Imposter! is a social deduction party game built for a single shared device. The device is passed around for private role cards, then placed in the middle for the clue and voting phases. It is designed for mixed-age family groups: simple words by default, configurable hints, and a Nepali translation covering the entire interface and word library.
+Ko Ho? is a social deduction word game built for a single shared device. The phone is passed around for private role cards, then placed in the middle for clues and voting. Most players get the same secret word - a few imposters don't. The crew must describe the word well enough to prove they know it, while the imposters try to blend in, work out the word, and survive the vote.
 
-The whole game runs in the browser and saves settings, custom categories, scores and word history locally.
+It is designed for mixed-age family groups: simple words by default, configurable hints, and a complete Nepali translation of the interface and word library. Everything runs locally in the browser.
+
+## How the game works
+
+1. **Set up** - add players, choose a word world and the house rules.
+2. **Pass the device** - every player privately flips their card in a shuffled handout order.
+3. **Give clues** - one short clue each turn about the secret word, never saying it.
+4. **Vote** - openly or by secret ballot. The most-voted player is revealed.
+5. **Win** - the crew wins by removing every imposter; the imposters win at parity or by stealing the word with a final guess.
 
 ## Features
 
 **Gameplay**
-- 3–20 players on one device; one to many imposters (balanced limits enforced).
+- 3–20 players on one device; one to many imposters with balanced limits enforced.
 - 35 built-in word categories across 7 groups, plus unlimited custom categories.
 - Category modes: from selected categories, fully random, or random group.
 - Easy / Normal / Mixed word difficulty.
@@ -30,28 +42,36 @@ The whole game runs in the browser and saves settings, custom categories, scores
 - Persistent scoreboard with configurable point values.
 
 **Pass-the-device privacy**
-- One role card at a time, with a 3D flip.
+- One role card at a time with a 3D flip.
 - Card content is unmounted the moment it is hidden.
-- Independent, shuffled handout order so the reveal order never hints at the clue order.
+- Independent, shuffled handout order so reveal order never hints at clue order.
 - No role list, no secret word on shared screens, no running vote totals.
-- A confirmation before abandoning an active game and a warning before refreshing.
+- Abandon-game confirmation and a refresh warning during an active game.
 
 **Polish**
 - English / नेपाली toggle on every screen; the final guess accepts either language.
 - Dark and light themes, responsive mobile-first layout.
 - Synthesized sound effects, optional ambient music, haptics where supported.
-- Generated 3D card animations, confetti and reduced-motion support.
+- Animated cards, confetti and reduced-motion support.
 - Fullscreen mode, tutorial and accessibility-minded markup.
 
 ## Screenshots
 
-| Home (dark) | Game setup | Private role card |
-| --- | --- | --- |
-| ![Home screen](docs/screenshots/home-dark.jpg) | ![Setup](docs/screenshots/setup-categories.jpg) | ![Role reveal](docs/screenshots/reveal-card.jpg) |
+### Homepage
 
-| Clues & discussion | Final results | Home in Nepali |
+![Ko Ho? home screen](docs/screenshots/ko-ho-home.png)
+
+### More screens
+
+| Game setup | Private role card | Clues & discussion |
 | --- | --- | --- |
-| ![Discussion](docs/screenshots/discussion.jpg) | ![Results](docs/screenshots/game-over.jpg) | ![Nepali home](docs/screenshots/home-nepali.jpg) |
+| ![Setup](docs/screenshots/setup-categories.jpg) | ![Role reveal](docs/screenshots/reveal-card.jpg) | ![Discussion](docs/screenshots/discussion.jpg) |
+
+| Final results | Home in Nepali |
+| --- | --- |
+| ![Results](docs/screenshots/game-over.jpg) | ![Nepali home](docs/screenshots/ko-ho-home-nepali.png) |
+
+All screenshots are genuine captures of the running application with generic demo players.
 
 ## Tech stack
 
@@ -77,21 +97,29 @@ UI (React screens)
    └── lib/         defaults and small utilities
 ```
 
-- The **engine** is the source of truth for rules: phases, roles, turns, voting, ties, elimination, final guesses, win conditions and scores. Every transition is a guarded pure function with injectable randomness, which makes it deterministic and testable.
-- The **UI** renders the current phase and dispatches engine actions. It never reimplements game rules.
+- The **engine** owns the rules: phases, roles, turns, voting, ties, elimination, final guesses, win conditions and scores. Every transition is a guarded pure function with injectable randomness, which makes it deterministic and testable.
+- The **UI** renders the current phase and dispatches engine actions; it never reimplements game rules.
 - Secret roles live only in in-memory `GameState`. Nothing secret is written to storage or logged.
 
 ## Project structure
 
 ```
-imposter-game/
+ko-ho-imposter/
 ├── index.html
 ├── package.json
 ├── tsconfig.json
 ├── vite.config.ts
 ├── start.sh / stop.sh          # background dev server helpers
+├── LICENSE                     # MIT
+├── README.md
+├── CONTRIBUTING.md
+├── SECURITY.md
+├── CODE_OF_CONDUCT.md
+├── CHANGELOG.md
+├── THIRD_PARTY_NOTICES.md
+├── .github/workflows/ci.yml
 ├── public/robots.txt
-├── docs/                       # screenshots (when available)
+├── docs/screenshots/
 └── src/
     ├── main.tsx                # React entry
     ├── App.tsx                 # navigation, persistence wiring, game orchestration
@@ -119,14 +147,17 @@ imposter-game/
 
 - **Node.js 20.19+** (or 22.12+) - required by Vite 8
 - npm 10+
+- Verified on **macOS with Chromium**. The `start.sh`/`stop.sh` scripts target macOS and Linux; Linux, Windows, Firefox and Safari have not been verified yet.
 
 ## Installation
 
 ```bash
+git clone https://github.com/manishw7/ko-ho-imposter.git
+cd ko-ho-imposter
 npm install
 ```
 
-## Running the project
+## Running the application
 
 ```bash
 npm run dev        # development server on http://127.0.0.1:5173
@@ -142,19 +173,43 @@ Or use the convenience scripts:
 PORT=8080 ./start.sh
 ```
 
-`start.sh` and `stop.sh` work on macOS and Linux and never kill unrelated processes.
+`start.sh` verifies the Node version and never trusts a stale PID file. `stop.sh` kills only the recorded Vite process.
 
-## How to use the game
+## Gameplay instructions
 
+### Setup
 1. **Players** - add 3–20 names, rename or shuffle them.
-2. **Categories** - select categories, use a random mode, set difficulty.
-3. **Rules** - imposters, hints, starting player, play order, clues, timer, voting and game mode.
+2. **Categories** - pick categories, use a random mode, choose difficulty.
+3. **Rules** - imposters, hints, starting player, play order, clue rounds, timer, voting style and game mode.
 4. **Review** - optionally **Randomize All**, then start.
-5. Each player privately flips their card in the shuffled handout order.
-6. Give one clue per turn. The timer (if enabled) runs itself.
-7. Vote. Ties are resolved by revote, host decision or an explicit random draw.
-8. The crew wins by removing every imposter. Imposters win at parity or with a correct final guess.
-9. Results show the word, roles and history; play again with one tap.
+
+### Roles
+- **Crew** see the secret word.
+- **Imposters** see a hint depending on the setting (category, vague, none or random). They never see the word.
+
+### Clues
+Each player gives one short clue about the word. Never say the word, part of it, or spell it. The game tracks turns, allows undo and (optionally) runs a per-turn timer that advances automatically.
+
+### Voting
+- **Open voting:** the host taps `+` for every raised hand.
+- **Secret voting:** each voter privately picks suspects on their own ballot; totals are revealed only at the end.
+- Ties are never eliminated silently: choose a revote, a host decision, or an explicit random draw.
+
+### Winning
+- **Crew win** when every imposter has been eliminated.
+- **Imposters win** when living imposters ≥ living crew, or when a caught imposter guesses the secret word.
+- **One-round mode:** after one clue round and one vote, all roles are revealed; the crew wins if the vote successfully identified the imposter(s) under the selected voting rule.
+
+## English and Nepali language support
+
+Use the **EN / नेपाली** toggle on any screen (or in Settings). The choice is saved.
+
+- Every screen, dialog, validation message, category name and built-in word has a Nepali label.
+- Imposter hints are localized, and the final guess accepts either the English or Nepali word.
+- Default player names follow the interface language without changing names the family typed.
+- On first launch, a Nepali browser locale defaults the app to Nepali.
+
+Missing translations fall back to English, so the game never breaks.
 
 ## Testing
 
@@ -164,7 +219,7 @@ npm run typecheck  # TypeScript
 npm run build      # production build
 ```
 
-Coverage includes:
+The suite covers:
 - word-library integrity and Nepali label completeness
 - settings validation and imposter limits
 - fair, exactly-once role assignment and random selection
@@ -173,14 +228,27 @@ Coverage includes:
 - open/secret voting, pick limits, self-vote rules, ties and every tie path
 - elimination, parity, multiple imposters, final guesses, one-round outcomes
 - scoring, replay and invalid phase transitions
-- component tests: the word only exists in the DOM while a card is flipped, imposter cards never contain it, and language switching updates the UI live
+- UI component tests: the word only exists in the DOM while a card is flipped, imposter cards never contain it, and language switching updates the UI live
 
-Manual end-to-end checks were performed in a real browser for full games, secret ballots, one-round mode, custom categories, both languages, the auto timer and a 390 px mobile layout.
+CI runs typecheck, tests and the production build on Node 20 and 22.
 
-## Customization
+## Privacy and local storage
 
-### Add words or categories
+Ko Ho? is local-first:
 
+- No analytics, accounts, network calls or third-party services.
+- Stored in localStorage (`imposter.v1.*`): **settings, custom categories, scores, preferences and recent word history**.
+- **Never stored:** secret roles, imposter assignments, in-progress ballots or the secret word.
+- Game state is memory-only; refreshing during a game discards it (you are warned first).
+
+A shared browser cannot protect against someone deliberately opening developer tools. The goal is preventing accidental peeking during normal family play.
+
+## Customizing categories and word libraries
+
+### In the app
+Open **Custom Categories** to add, rename or delete categories, add/remove/edit words, import comma- or newline-separated lists, and export categories as JSON.
+
+### In the source
 Edit `src/data/categories.ts`:
 
 ```ts
@@ -191,18 +259,7 @@ cat('my-category', 'My Category', 'Everyday Life', '🧺', [
 ]),
 ```
 
-Nepali labels live in `src/data/nepali.ts` (`CATEGORY_NE`, `WORDS_NE`). A test fails if a built-in word is missing one; anything untranslated falls back to English.
-
-Families can also create categories directly in the app under **Custom Categories** - add, rename, edit, import comma/newline lists, and export as JSON.
-
-## Privacy & security
-
-- Role cards exist only in memory during a game.
-- No analytics, accounts, network calls or third-party services.
-- Stored locally: settings, custom categories, scores, preferences and recent word history - never secret roles or the secret word.
-- A shared browser cannot protect against someone opening developer tools; the goal is preventing accidental peeking during normal family play.
-
-See [SECURITY.md](SECURITY.md) for reporting security issues.
+Add Nepali labels in `src/data/nepali.ts` (`CATEGORY_NE`, `WORDS_NE`). Data tests enforce at least 25 unique words per category and a Nepali label for every built-in word.
 
 ## Troubleshooting
 
@@ -210,34 +267,37 @@ See [SECURITY.md](SECURITY.md) for reporting security issues.
 | --- | --- |
 | `Node.js 20.19+ is required` | Upgrade Node (Vite 8 needs 20.19+ or 22.12+). |
 | Port 5173 is in use | Stop the other process or run `PORT=8080 ./start.sh`. |
-| `./start.sh` says it is already running | Check `.dev.pid` / run `./stop.sh`; stale PID files are ignored safely. |
+| `./start.sh` says it is already running | Check `.dev.pid` or run `./stop.sh`; stale PID files are ignored safely. |
 | Nothing is saved between visits | Browser storage may be disabled (private mode). The game still works in memory. |
-| No sound | Tap once in the page first (browser audio policy), and check the sound toggle. |
-| Roles vanished after refresh | By design - in-progress games are never persisted, because secret roles must not be stored. |
+| No sound | Tap once in the page first (browser audio policy) and check the sound toggle. |
+| Roles vanished after refresh | By design - in-progress games are never persisted. |
 
 ## Known limitations
 
-- Single shared device only; no online multiplayer (the engine is UI-agnostic so a network layer could be added).
+- Single shared device only; no online multiplayer.
 - No resume after refresh mid-game, by design.
 - Open voting is a host-controlled tally, not individually recorded ballots (secret voting covers that).
 - Custom category import reads word lists, not full exported JSON files.
-- The interface is English or Nepali; word labels for custom content are shown as typed.
-- Nepali translations are a first pass and easy to refine in `src/data/nepali.ts` and the per-screen copy.
+- Nepali translations are a first pass and easy to refine.
 - Background music is a simple generated ambient loop.
-- As with any browser game, developer tools can inspect in-memory state.
+- Verified on macOS + Chromium only; no Windows, Firefox or Safari verification yet.
+- Developer tools can inspect in-memory state - inherent to a local browser game.
 
-## Roadmap
+## V2 roadmap
 
 - More localized word packs and languages.
-- Optional online multiplayer using the existing engine.
+- Optional online multiplayer built on the existing engine.
 - More voting and discussion variants.
 - Import of full category JSON exports.
-- Accessibility and performance audits in CI.
+- Automated browser E2E and accessibility checks in CI.
+- Split the largest screen and stylesheet files for easier contribution.
 
 ## Contributing
 
-Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, test and style guidelines, and the [Code of Conduct](CODE_OF_CONDUCT.md).
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Security reports: [SECURITY.md](SECURITY.md).
 
 ## License
 
-A license has not been selected yet. It will be added before the first public release.
+Released under the [MIT License](LICENSE).
+
+Third-party notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
